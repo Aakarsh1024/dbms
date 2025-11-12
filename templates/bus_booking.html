@@ -1,0 +1,37 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2 class="text-2xl font-semibold mb-2">Passenger Details</h2>
+<div class="bg-white border rounded-xl p-4 mb-4">
+  <p class="font-medium">{{ bus.source }} → {{ bus.destination }} <span class="text-slate-600">at {{ bus.time }}</span></p>
+  <p class="text-sm text-slate-600">Date: {{ date }}</p>
+  <p class="text-sm text-slate-600">Fare per seat: ₹{{ '%.2f'|format(bus.fare) }}</p>
+  <p class="text-sm text-slate-600">Enter seat numbers like: 1A,1B</p>
+  <div class="text-sm mt-2">Estimated: ₹<span id="est">0.00</span></div>
+  <input type="hidden" id="fare" value="{{ '%.2f'|format(bus.fare) }}">
+</div>
+<form method="post" class="grid grid-cols-1 sm:grid-cols-2 gap-4 bg-white border rounded-xl p-4">
+  <label class="text-sm">Full Name<input class="w-full border rounded-lg px-3 py-2" name="name" required></label>
+  <label class="text-sm">Email<input class="w-full border rounded-lg px-3 py-2" type="email" name="email" required></label>
+  <label class="text-sm">Phone<input class="w-full border rounded-lg px-3 py-2" name="phone" required></label>
+  <label class="text-sm sm:col-span-2">Seat Numbers (comma-separated)<input class="w-full border rounded-lg px-3 py-2" id="seats" name="seats" placeholder="e.g., 1A,1B" required></label>
+  <label class="text-sm">Date<input class="w-full border rounded-lg px-3 py-2" type="date" name="date" value="{{ date }}" required></label>
+  <label class="text-sm">Payment Method<select class="w-full border rounded-lg px-3 py-2" name="method">
+      <option value="Card">Card</option>
+      <option value="UPI">UPI</option>
+      <option value="NetBanking">NetBanking</option>
+    </select></label>
+  <div class="sm:col-span-2">
+    <button class="inline-flex items-center px-4 py-2 rounded-lg bg-emerald-600 text-white hover:bg-emerald-700" type="submit">Pay & Book</button>
+  </div>
+</form>
+<script>
+  const fare = parseFloat(document.getElementById('fare').value);
+  const seatsInput = document.getElementById('seats');
+  const est = document.getElementById('est');
+  function calc(){
+    const cnt = (seatsInput.value||'').split(',').filter(s=>s.trim().length>0).length;
+    est.textContent = (cnt * fare).toFixed(2);
+  }
+  seatsInput.addEventListener('input', calc); calc();
+</script>
+{% endblock %}

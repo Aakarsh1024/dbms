@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Tour Booking Confirmation</h2>
+<div class="card">
+  <p>Booking ID: {{ booking.tour_booking_id }}</p>
+  <p>Customer: {{ booking.user.name }} ({{ booking.user.email }})</p>
+  <p>Package: {{ booking.tour.title }}</p>
+  <p>Guide: {{ 'Yes' if booking.guide_required else 'No' }}</p>
+  <p>Total Paid: ₹{{ '%.2f'|format(booking.total_cost) }}</p>
+</div>
+<a class="btn" href="{{ url_for('tours') }}">Back to Tours</a>
+{% endblock %}

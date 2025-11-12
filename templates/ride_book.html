@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2 class="text-2xl font-semibold mb-2">Book Ride</h2>
+<div class="bg-white border rounded-xl p-4 mb-4">
+  <p class="font-medium">{{ car.source }} → {{ car.destination }}</p>
+  <p class="text-sm text-slate-600">{{ car.date }} at {{ car.time }}</p>
+  <p class="text-sm">Available Seats: {{ car.available_seats }} | ₹{{ '%.2f'|format(car.price_per_seat) }} per seat</p>
+</div>
+<form method="post" class="grid grid-cols-1 sm:grid-cols-2 gap-4 bg-white border rounded-xl p-4">
+  <label class="text-sm">Name<input class="w-full border rounded-lg px-3 py-2" name="name" required></label>
+  <label class="text-sm">Email<input class="w-full border rounded-lg px-3 py-2" type="email" name="email" required></label>
+  <label class="text-sm">Phone<input class="w-full border rounded-lg px-3 py-2" name="phone" required></label>
+  <label class="text-sm">Seats<input class="w-full border rounded-lg px-3 py-2" type="number" name="seats_booked" min="1" max="{{ car.available_seats }}" required></label>
+  <div class="sm:col-span-2 text-sm" id="calc" data-price="{{ '%.2f'|format(car.price_per_seat) }}">
+    Estimated Total: ₹<span id="total">0.00</span>
+  </div>
+  <div class="sm:col-span-2">
+    <button class="inline-flex items-center px-4 py-2 rounded-lg bg-emerald-600 text-white hover:bg-emerald-700" type="submit">Confirm</button>
+  </div>
+</form>
+<script>
+  const price = parseFloat(document.getElementById('calc').dataset.price);
+  const seatsInput = document.querySelector('input[name="seats_booked"]');
+  const total = document.getElementById('total');
+  function recalc(){
+    const n = parseInt(seatsInput.value || '0');
+    total.textContent = (n * price).toFixed(2);
+  }
+  seatsInput.addEventListener('input', recalc);
+  recalc();
+</script>
+{% endblock %}

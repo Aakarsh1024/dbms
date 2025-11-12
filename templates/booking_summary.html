@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2 class="text-2xl font-semibold mb-2">Booking Confirmation</h2>
+<div class="bg-white border rounded-xl p-4">
+  <p class="text-sm text-slate-600">Booking ID</p>
+  <p class="font-medium">{{ booking.booking_id }}</p>
+  <div class="mt-3 grid sm:grid-cols-2 gap-2">
+    <p><span class="text-slate-600">Passenger:</span> {{ booking.user.name }} ({{ booking.user.email }})</p>
+    <p><span class="text-slate-600">Route:</span> {{ booking.bus.source }} → {{ booking.bus.destination }}</p>
+    <p><span class="text-slate-600">Time:</span> {{ booking.bus.time }} on {{ booking.date }}</p>
+    <p><span class="text-slate-600">Seats:</span> {{ booking.seat_no }}</p>
+    <p class="sm:col-span-2"><span class="text-slate-600">Payment:</span> ₹{{ '%.2f'|format(payment.amount) }} via {{ payment.method }} ({{ payment.status }})</p>
+  </div>
+</div>
+<a class="mt-4 inline-flex items-center px-4 py-2 rounded-lg bg-blue-600 text-white hover:bg-blue-700" href="{{ url_for('buses') }}">Book Another</a>
+{% endblock %}

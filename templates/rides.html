@@ -1,0 +1,39 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2 class="text-2xl font-semibold mb-2">Ride Sharing</h2>
+<h3 class="text-lg font-medium mb-2 text-slate-700">Post a Ride (Driver)</h3>
+<form method="post" class="grid grid-cols-1 sm:grid-cols-2 gap-4 bg-white border rounded-xl p-4 mb-6">
+  <label class="text-sm">Driver Name<input class="w-full border rounded-lg px-3 py-2" name="driver_name" required></label>
+  <label class="text-sm">Email<input class="w-full border rounded-lg px-3 py-2" type="email" name="driver_email" required></label>
+  <label class="text-sm">Phone<input class="w-full border rounded-lg px-3 py-2" name="driver_phone" required></label>
+  <label class="text-sm">Source<input class="w-full border rounded-lg px-3 py-2" name="source" list="state-list" required></label>
+  <label class="text-sm">Destination<input class="w-full border rounded-lg px-3 py-2" name="destination" list="state-list" required></label>
+  <label class="text-sm">Date<input class="w-full border rounded-lg px-3 py-2" type="date" name="date" required></label>
+  <label class="text-sm">Time<input class="w-full border rounded-lg px-3 py-2" type="time" name="time" required></label>
+  <label class="text-sm">Available Seats<input class="w-full border rounded-lg px-3 py-2" type="number" name="available_seats" min="1" required></label>
+  <label class="text-sm">Price per Seat<input class="w-full border rounded-lg px-3 py-2" type="number" step="0.01" name="price_per_seat" required></label>
+  <div class="sm:col-span-2">
+    <button class="inline-flex items-center px-4 py-2 rounded-lg bg-blue-600 text-white hover:bg-blue-700" type="submit">Post Ride</button>
+  </div>
+</form>
+
+<h3 class="text-lg font-medium mb-2 text-slate-700">Available Rides</h3>
+<div class="space-y-3">
+  {% for car in rides %}
+    <div class="bg-white border rounded-xl p-4 flex items-center justify-between">
+      <div>
+        <div class="font-semibold">{{ car.source }} → {{ car.destination }}</div>
+        <div class="text-sm text-slate-600">{{ car.date }} at {{ car.time }}</div>
+        <div class="text-sm">Driver: {{ car.driver.name }}</div>
+      </div>
+      <div class="text-right">
+        <div class="text-sm">Seats: {{ car.available_seats }}</div>
+        <div class="text-sm">₹{{ '%.2f'|format(car.price_per_seat) }} / seat</div>
+        <a class="mt-2 inline-flex items-center px-3 py-2 rounded-lg bg-emerald-600 text-white hover:bg-emerald-700" href="{{ url_for('book_ride', car_id=car.car_id) }}">Book</a>
+      </div>
+    </div>
+  {% else %}
+    <p class="text-slate-600">No rides posted yet.</p>
+  {% endfor %}
+</div>
+{% endblock %}

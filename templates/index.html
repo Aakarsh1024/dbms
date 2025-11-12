@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+{% block content %}
+<section class="py-16">
+  <div class="text-center max-w-3xl mx-auto">
+    <h1 class="text-4xl sm:text-5xl font-semibold tracking-tight text-slate-900">Plan your next journey</h1>
+    <p class="mt-4 text-lg text-slate-600">Book buses, share rides, or reserve curated tour packages — all in one place.</p>
+    <div class="mt-8 flex flex-wrap items-center justify-center gap-3">
+      <a class="inline-flex items-center px-5 py-3 rounded-lg bg-blue-600 text-white hover:bg-blue-700" href="{{ url_for('buses') }}">Book Bus</a>
+      <a class="inline-flex items-center px-5 py-3 rounded-lg bg-slate-900 text-white hover:bg-slate-800" href="{{ url_for('rides') }}">Ride Sharing</a>
+      <a class="inline-flex items-center px-5 py-3 rounded-lg bg-emerald-600 text-white hover:bg-emerald-700" href="{{ url_for('tours') }}">Tour Packages</a>
+    </div>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,30 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.build/
+.eggs/
+*.egg-info/
+.env
+.env.*
+venv/
+.envrc
+
+# macOS
+.DS_Store
+
+# SQLite / local DBs
+*.db
+instance/
+
+# IDE
+.vscode/
+.idea/
+
+# Flask
+*.log
+
+# Node/web (if added later)
+node_modules/
+dist/

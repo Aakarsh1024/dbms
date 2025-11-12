@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2 class="text-2xl font-semibold mb-2">Ride Booking Confirmation</h2>
+<div class="bg-white border rounded-xl p-4">
+  <p class="text-sm text-slate-600">Ride ID</p>
+  <p class="font-medium">{{ ride.ride_id }}</p>
+  <div class="mt-3 grid sm:grid-cols-2 gap-2">
+    <p><span class="text-slate-600">Passenger:</span> {{ ride.passenger.name }} ({{ ride.passenger.email }})</p>
+    <p><span class="text-slate-600">Route:</span> {{ ride.car.source }} → {{ ride.car.destination }}</p>
+    <p><span class="text-slate-600">When:</span> {{ ride.car.date }} at {{ ride.car.time }}</p>
+    <p><span class="text-slate-600">Seats:</span> {{ ride.seats_booked }}</p>
+    <p class="sm:col-span-2"><span class="text-slate-600">Total Paid:</span> ₹{{ '%.2f'|format(ride.total_cost) }}</p>
+  </div>
+</div>
+<a class="mt-4 inline-flex items-center px-4 py-2 rounded-lg bg-blue-600 text-white hover:bg-blue-700" href="{{ url_for('rides') }}">Back to Rides</a>
+{% endblock %}

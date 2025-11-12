@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Book Tour</h2>
+<div class="card">
+  <div class="title">{{ tour.title }}</div>
+  <div>Locations: {{ tour.locations }}</div>
+  <div>Duration: {{ tour.duration }}</div>
+  <div>With Guide: ₹{{ '%.2f'|format(tour.cost_with_guide) }} | Without Guide: ₹{{ '%.2f'|format(tour.cost_without_guide) }}</div>
+</div>
+<form method="post" class="card form-grid">
+  <label>Name<input name="name" required></label>
+  <label>Email<input type="email" name="email" required></label>
+  <label>Phone<input name="phone" required></label>
+  <label>Members<input type="number" name="members" value="1" min="1" required></label>
+  <label class="full" for="guide">
+    <input type="checkbox" name="guide_required" id="guide"> <span>Include Tour Guide</span>
+  </label>
+  <div class="full">Total: ₹<span id="total">0.00</span></div>
+  <button class="btn" type="submit">Confirm Booking</button>
+</form>
+<div id="tour-costs" data-with="{{ '%.2f'|format(tour.cost_with_guide) }}" data-without="{{ '%.2f'|format(tour.cost_without_guide) }}" hidden></div>
+<script>
+  const costsEl = document.getElementById('tour-costs');
+  const withGuide = parseFloat(costsEl.dataset.with);
+  const withoutGuide = parseFloat(costsEl.dataset.without);
+  const guide = document.getElementById('guide');
+  const total = document.getElementById('total');
+  function recalc(){ total.textContent = (guide.checked ? withGuide : withoutGuide).toFixed(2); }
+  guide.addEventListener('change', recalc); recalc();
+</script>
+{% endblock %}
