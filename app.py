@@ -3,6 +3,7 @@ from pymongo import MongoClient
 from flask_sqlalchemy import SQLAlchemy
 from sqlalchemy import func
 import os
+from datetime import datetime
 
 app = Flask(__name__)
 app.config['SECRET_KEY'] = os.environ.get('SECRET_KEY', 'dev-secret-key')
@@ -11,10 +12,10 @@ app.config['SQLALCHEMY_TRACK_MODIFICATIONS'] = False
 
 db = SQLAlchemy(app)
 
-# MongoDB (optional, env-configured)
+
 MONGO_URI = os.environ.get(
     'MONGO_URI',
-    'mongodb+srv://aakarsh:aakarsh@dbmsproject.gjp1twg.mongodb.net/?appName=dbmsproject'
+    'mongodb://localhost:27017'
 )
 MONGO_DBNAME = os.environ.get('MONGO_DBNAME', 'travel_agency')
 mongo_client = MongoClient(MONGO_URI)
@@ -216,6 +217,22 @@ def book_bus(bus_id):
         db.session.add(payment)
         db.session.commit()
 
+        try:
+            logs = mongo_db.get_collection('activity_logs')
+            logs.insert_one({
+                'action': 'bus_booked',
+                'user_email': email,
+                'booking_id': booking.booking_id,
+                'bus_id': bus.bus_id,
+                'seats': seat_no,
+                'date': date,
+                'amount': amount,
+                'method': method or 'Card',
+                'ts': datetime.utcnow()
+            })
+        except Exception as _:
+            pass
+
         flash('Bus booked successfully', 'success')
         return redirect(url_for('booking_summary', booking_id=booking.booking_id))
 
@@ -252,6 +269,22 @@ def rides():
         car = Car(driver_id=driver.user_id, source=source, destination=destination, date=date, time=time, available_seats=seats, price_per_seat=price)
         db.session.add(car)
         db.session.commit()
+        try:
+            logs = mongo_db.get_collection('activity_logs')
+            logs.insert_one({
+                'action': 'ride_posted',
+                'driver_email': driver_email,
+                'car_id': car.car_id,
+                'source': source,
+                'destination': destination,
+                'date': date,
+                'time': time,
+                'available_seats': seats,
+                'price_per_seat': price,
+                'ts': datetime.utcnow()
+            })
+        except Exception as _:
+            pass
         flash('Ride posted', 'success')
         return redirect(url_for('rides'))
 
@@ -279,6 +312,20 @@ def book_ride(car_id):
         db.session.add(ride)
         car.available_seats = max(0, car.available_seats - seats_booked)
         db.session.commit()
+
+        try:
+            logs = mongo_db.get_collection('activity_logs')
+            logs.insert_one({
+                'action': 'ride_booked',
+                'passenger_email': email,
+                'ride_id': ride.ride_id,
+                'car_id': car.car_id,
+                'seats_booked': seats_booked,
+                'total_cost': total_cost,
+                'ts': datetime.utcnow()
+            })
+        except Exception as _:
+            pass
 
         flash('Ride booked', 'success')
         return redirect(url_for('ride_summary', ride_id=ride.ride_id))
@@ -320,6 +367,20 @@ def book_tour(tour_id):
         booking = TourBooking(user_id=user.user_id, tour_id=tour.tour_id, guide_required=guide_required, total_cost=total_cost)
         db.session.add(booking)
         db.session.commit()
+
+        try:
+            logs = mongo_db.get_collection('activity_logs')
+            logs.insert_one({
+                'action': 'tour_booked',
+                'user_email': email,
+                'tour_booking_id': booking.tour_booking_id,
+                'tour_id': tour.tour_id,
+                'guide_required': guide_required,
+                'total_cost': total_cost,
+                'ts': datetime.utcnow()
+            })
+        except Exception as _:
+            pass
 
         flash('Tour booked', 'success')
         return redirect(url_for('tour_summary', tour_booking_id=booking.tour_booking_id))
