@@ -400,6 +400,10 @@ def setup():
         seed()
 
 
+# Ensure DB is initialized both locally and on WSGI servers (e.g., Render gunicorn)
+setup()
+
+
 if __name__ == '__main__':
     setup()
     port = int(os.environ.get('PORT', 5000))
